@@ -1,0 +1,47 @@
+﻿@model Project2.Models.Applicationcls
+@{
+    ViewBag.Title = "Apply_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Application Details</h2>
+<div>
+    @using (Html.BeginForm("application_click", "Apply", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        <div>
+            <label>Submit your updated resume</label>
+        </div>
+        <div>
+            @Html.TextBox("File", "", new { Type = "File" })
+        </div>
+        <div>
+            <input type="submit" value="Kindly submit your application" />
+            @Html.DisplayFor(m => m.msg)
+        </div>
+    }
+</div>
+@{ if (TempData["msg1"] != null)
+    {
+                <script>
+                    window.onload = function () {
+                        alert("@TempData["msg1"]");
+                    };
+                </script>
+        }
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

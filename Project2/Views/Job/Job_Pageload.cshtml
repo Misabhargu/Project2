@@ -1,0 +1,65 @@
+﻿@model Project2.Models.Jobclass
+@{
+    ViewBag.Title = "Job_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Job Details</h2>
+<div>
+    @using (Html.BeginForm("Job_Click", "Job", FormMethod.Post))
+    {
+        <div>
+            <label>Required Skills:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.jobskill)
+            @Html.ValidationMessageFor(m => m.jobskill)
+        </div>
+
+        <div>
+            <label>Required Experience:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.jobexp)
+            @Html.ValidationMessageFor(m => m.jobexp)
+        </div>
+
+        <div>
+            <label>Job Status:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.jobstatus)
+            @Html.ValidationMessageFor(m => m.jobstatus)
+        </div>
+
+        <div>
+            <label>Last Date to Apply:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.lastdate)
+            @Html.ValidationMessageFor(m => m.lastdate)
+        </div>
+
+        <div>
+            <label>Location:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.loca)
+            @Html.ValidationMessageFor(m => m.loca)
+        </div>
+
+        <div>
+            <label>Offered Salary:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.sala)
+            @Html.ValidationMessageFor(m => m.sala)
+        </div>
+
+        <div>
+            <input type="submit" value="Add to List" />
+            @Html.DisplayFor(m=>m.jobmsg)
+        </div>
+    }
+</div>
+
