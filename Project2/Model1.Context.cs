@@ -35,31 +35,6 @@ namespace Project2
         public virtual DbSet<User_Tab> User_Tab { get; set; }
         public virtual DbSet<Userr> Userrs { get; set; }
     
-        public virtual int sp_application(Nullable<int> uid, Nullable<int> jid, string resume, string appdate, string appstatus)
-        {
-            var uidParameter = uid.HasValue ?
-                new ObjectParameter("uid", uid) :
-                new ObjectParameter("uid", typeof(int));
-    
-            var jidParameter = jid.HasValue ?
-                new ObjectParameter("jid", jid) :
-                new ObjectParameter("jid", typeof(int));
-    
-            var resumeParameter = resume != null ?
-                new ObjectParameter("resume", resume) :
-                new ObjectParameter("resume", typeof(string));
-    
-            var appdateParameter = appdate != null ?
-                new ObjectParameter("appdate", appdate) :
-                new ObjectParameter("appdate", typeof(string));
-    
-            var appstatusParameter = appstatus != null ?
-                new ObjectParameter("appstatus", appstatus) :
-                new ObjectParameter("appstatus", typeof(string));
-    
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_application", uidParameter, jidParameter, resumeParameter, appdateParameter, appstatusParameter);
-        }
-    
         public virtual int sp_applicationposting(Nullable<int> uid, Nullable<int> cid, Nullable<int> jid, string resume, string appdate, string appstatus)
         {
             var uidParameter = uid.HasValue ?
@@ -118,7 +93,7 @@ namespace Project2
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_companyreg", cidParameter, cnameParameter, caddrParameter, cphoneParameter, cwebParameter, cdescParameter);
         }
     
-        public virtual int sp_countapp(Nullable<int> uid, Nullable<int> jid)
+        public virtual ObjectResult<Nullable<int>> sp_countapp(Nullable<int> uid, Nullable<int> jid)
         {
             var uidParameter = uid.HasValue ?
                 new ObjectParameter("uid", uid) :
@@ -128,7 +103,7 @@ namespace Project2
                 new ObjectParameter("jid", jid) :
                 new ObjectParameter("jid", typeof(int));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("sp_countapp", uidParameter, jidParameter);
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<Nullable<int>>("sp_countapp", uidParameter, jidParameter);
         }
     
         public virtual int sp_jobadd(Nullable<int> compid, string jskill, string jexp, string jstatus, string ldate, string locn, string jsal)

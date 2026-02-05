@@ -20,11 +20,11 @@ namespace Project2.Controllers
             TempData["Jid"] = jid;
             int userid = Convert.ToInt32(Session["uid"]);
             int jobid = Convert.ToInt32(Session["jid"]);
-            int i = dbobj.sp_countapp(userid, jobid);
+            var i = dbobj.sp_countapp(userid, jobid).FirstOrDefault();
             if (i == 1)
             {
                 TempData["msg1"] = "Your application for this job is already on record";
-                //return RedirectToAction("Joblist_Pageload", "Joblist");
+                return RedirectToAction("Joblist_Pageload", "Joblist");
             }
             return View();
         }

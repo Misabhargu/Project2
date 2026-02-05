@@ -4,7 +4,7 @@
   <edmx:Runtime>
     <!-- SSDL content -->
     <edmx:StorageModels>
-    <Schema Namespace="Project2Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+      <Schema Namespace="Project2Model.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
         <EntityType Name="Applicationnew">
           <Key>
             <PropertyRef Name="App_ID" />
@@ -168,7 +168,8 @@
           <EntitySet Name="User_Tab" EntityType="Self.User_Tab" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Userr" EntityType="Self.Userr" Schema="dbo" store:Type="Tables" />
         </EntityContainer>
-      </Schema></edmx:StorageModels>
+      </Schema>
+    </edmx:StorageModels>
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="Project2Model" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
@@ -270,13 +271,6 @@
           <EntitySet Name="Logins" EntityType="Self.Login" />
           <EntitySet Name="User_Tab" EntityType="Self.User_Tab" />
           <EntitySet Name="Userrs" EntityType="Self.Userr" />
-          <FunctionImport Name="sp_application">
-            <Parameter Name="uid" Mode="In" Type="Int32" />
-            <Parameter Name="jid" Mode="In" Type="Int32" />
-            <Parameter Name="resume" Mode="In" Type="String" />
-            <Parameter Name="appdate" Mode="In" Type="String" />
-            <Parameter Name="appstatus" Mode="In" Type="String" />
-          </FunctionImport>
           <FunctionImport Name="sp_applicationposting">
             <Parameter Name="uid" Mode="In" Type="Int32" />
             <Parameter Name="cid" Mode="In" Type="Int32" />
@@ -293,7 +287,7 @@
             <Parameter Name="cweb" Mode="In" Type="String" />
             <Parameter Name="cdesc" Mode="In" Type="String" />
           </FunctionImport>
-          <FunctionImport Name="sp_countapp">
+          <FunctionImport Name="sp_countapp" ReturnType="Collection(Int32)">
             <Parameter Name="uid" Mode="In" Type="Int32" />
             <Parameter Name="jid" Mode="In" Type="Int32" />
           </FunctionImport>
@@ -308,7 +302,7 @@
           </FunctionImport>
           <FunctionImport Name="sp_jobpost" ReturnType="Collection(Project2Model.sp_jobpost_Result)" />
           <FunctionImport Name="sp_Jobsearches">
-          <Parameter Name="qry" Mode="In" Type="String" />
+            <Parameter Name="qry" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="sp_logincountID" ReturnType="Collection(Int32)">
             <Parameter Name="na" Mode="In" Type="String" />
